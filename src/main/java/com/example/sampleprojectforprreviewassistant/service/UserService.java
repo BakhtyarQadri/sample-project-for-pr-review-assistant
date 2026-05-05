@@ -1,5 +1,6 @@
 package com.example.sampleprojectforprreviewassistant.service;
 
+import com.example.sampleprojectforprreviewassistant.dto.UserPatchRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserResponse;
 import org.springframework.data.domain.Page;
@@ -14,6 +15,8 @@ public interface UserService {
     Page<UserResponse> getAllUsers(Pageable pageable);
 
     UserResponse updateUser(Long id, UserRequest request);
+
+    UserResponse patchUser(Long id, UserPatchRequest request);
 
     void deleteUser(Long id);
 }
