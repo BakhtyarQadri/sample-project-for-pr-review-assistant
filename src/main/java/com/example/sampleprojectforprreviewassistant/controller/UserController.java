@@ -22,9 +22,9 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<UserResponse>> createUser(@Valid @RequestBody UserRequest request) {
-        UserResponse user = userService.createUser(request);
+        UserResponse u = userService.createUser(request);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success(user, "User created successfully"));
+                .body(ApiResponse.success(u, "User created successfully"));
     }
 
     @GetMapping("/{id}")
