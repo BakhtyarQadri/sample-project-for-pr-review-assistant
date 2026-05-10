@@ -1,5 +1,6 @@
 package com.example.sampleprojectforprreviewassistant.service.impl;
 
+import com.example.sampleprojectforprreviewassistant.dto.UserPatchRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserResponse;
 import com.example.sampleprojectforprreviewassistant.entity.User;
@@ -53,6 +54,18 @@ public class UserServiceImpl implements UserService {
             throw new EmailAlreadyExistsException(request.getEmail());
         }
         userMapper.updateEntity(user, request);
+        return userMapper.toResponse(userRepository.save(user));
+    }
+
+    @Override
+    @Transactional
+    public UserResponse patchUser(Long id, UserPatchRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException(id));
+        if (request.getEmail() != null && userRepository.existsByEmailAndIdNot(request.getEmail(), id)) {
+            throw new EmailAlreadyExistsException(request.getEmail());
+        }
+        userMapper.patchEntity(user, request);
         return userMapper.toResponse(userRepository.save(user));
     }
 

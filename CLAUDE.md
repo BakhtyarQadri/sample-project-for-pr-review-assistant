@@ -29,7 +29,8 @@ com.example.sampleprojectforprreviewassistant
 ├── entity/             # JPA entities mapped to DB tables
 │   └── User
 ├── dto/                # Request/Response objects and API envelope
-│   ├── UserRequest     # Inbound: validated input
+│   ├── UserRequest     # Inbound: validated input (all fields required)
+│   ├── UserPatchRequest # Inbound: partial update input (all fields optional)
 │   ├── UserResponse    # Outbound: safe projection
 │   └── ApiResponse<T>  # Standard response envelope
 ├── mapper/             # Manual entity <-> DTO mapping (no MapStruct)
@@ -49,6 +50,7 @@ Base URL: `http://localhost:8080/api/v1`
 | GET | `/users` | List all users (paginated) | 200 OK |
 | GET | `/users/{id}` | Get a user by ID | 200 OK |
 | PUT | `/users/{id}` | Full update of a user | 200 OK |
+| PATCH | `/users/{id}` | Partial update of a user | 200 OK |
 | DELETE | `/users/{id}` | Delete a user | 204 No Content |
 
 ### Pagination (GET /users)
@@ -106,3 +108,4 @@ JDBC URL: `jdbc:h2:mem:userdb`
 - **`ApiResponse<T>` envelope**: provides a consistent shape for all responses, including errors.
 - **422 for validation errors** (not 400): RFC 9110 semantics — the request was syntactically valid but semantically incorrect.
 - **DELETE returns 204 (no body)**: idiomatic REST; no envelope wrapper needed.
+- **PATCH vs PUT**: `PUT /users/{id}` requires all fields (full replacement); `PATCH /users/{id}` accepts any subset of fields and only updates those provided. Email uniqueness is checked only when email is included in the patch body.

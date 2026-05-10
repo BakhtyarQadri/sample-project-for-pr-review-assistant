@@ -1,6 +1,7 @@
 package com.example.sampleprojectforprreviewassistant.controller;
 
 import com.example.sampleprojectforprreviewassistant.dto.ApiResponse;
+import com.example.sampleprojectforprreviewassistant.dto.UserPatchRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserResponse;
 import com.example.sampleprojectforprreviewassistant.service.UserService;
@@ -45,6 +46,14 @@ public class UserController {
             @PathVariable Long id,
             @Valid @RequestBody UserRequest request) {
         UserResponse user = userService.updateUser(id, request);
+        return ResponseEntity.ok(ApiResponse.success(user, "User updated successfully"));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ApiResponse<UserResponse>> patchUser(
+            @PathVariable Long id,
+            @Valid @RequestBody UserPatchRequest request) {
+        UserResponse user = userService.patchUser(id, request);
         return ResponseEntity.ok(ApiResponse.success(user, "User updated successfully"));
     }
 

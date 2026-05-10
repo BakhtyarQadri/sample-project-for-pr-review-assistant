@@ -1,5 +1,6 @@
 package com.example.sampleprojectforprreviewassistant.mapper;
 
+import com.example.sampleprojectforprreviewassistant.dto.UserPatchRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserResponse;
 import com.example.sampleprojectforprreviewassistant.entity.User;
@@ -34,5 +35,20 @@ public class UserMapper {
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
         user.setPhoneNumber(request.getPhoneNumber());
+    }
+
+    public void patchEntity(User user, UserPatchRequest request) {
+        if (request.getFirstName() != null) {
+            user.setFirstName(request.getFirstName());
+        }
+        if (request.getLastName() != null) {
+            user.setLastName(request.getLastName());
+        }
+        if (request.getEmail() != null) {
+            user.setEmail(request.getEmail());
+        }
+        if (request.getPhoneNumber() != null) {
+            user.setPhoneNumber(request.getPhoneNumber());
+        }
     }
 }
