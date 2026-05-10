@@ -3,6 +3,8 @@ package com.example.sampleprojectforprreviewassistant.controller;
 import com.example.sampleprojectforprreviewassistant.dto.ApiResponse;
 import com.example.sampleprojectforprreviewassistant.dto.UserRequest;
 import com.example.sampleprojectforprreviewassistant.dto.UserResponse;
+import com.example.sampleprojectforprreviewassistant.mapper.UserMapper;
+import com.example.sampleprojectforprreviewassistant.repository.UserRepository;
 import com.example.sampleprojectforprreviewassistant.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,16 +21,19 @@ import org.springframework.web.bind.annotation.*;
 public class UserController {
 
     private final UserService userService;
+    private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
     @PostMapping
     public ResponseEntity<ApiResponse<UserResponse>> createUser(@Valid @RequestBody UserRequest request) {
-        UserResponse user = userService.createUser(request);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success(user, "User created successfully"));
+        UserResponse u = userService.createUser(request);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(ApiResponse.success(u, "User created successfully"));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<UserResponse>> getUserById(@PathVariable Long id) {
+        System.out.println("receive request for getting user by id: " + id);
         UserResponse user = userService.getUserById(id);
         return ResponseEntity.ok(ApiResponse.success(user, "User retrieved successfully"));
     }
@@ -36,7 +41,7 @@ public class UserController {
     @GetMapping
     public ResponseEntity<ApiResponse<Page<UserResponse>>> getAllUsers(
             @PageableDefault(size = 20, sort = "id") Pageable pageable) {
-        Page<UserResponse> users = userService.getAllUsers(pageable);
+        Page<UserResponse> users = userRepository.findAll(pageable).map(userMapper::toResponse);
         return ResponseEntity.ok(ApiResponse.success(users, "Users retrieved successfully"));
     }
 
